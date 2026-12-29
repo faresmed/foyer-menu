@@ -296,8 +296,8 @@
     </div>
 
     <script>
-        // مفتاح التخزين المحلي في المتصفح
-        const STORAGE_KEY = 'foyer_kahlawi_menu_v1';
+        // مفتاح التخزين المحلي في المتصفح (نسخة v2 لضمان ظهور الأسعار المدمجة الجديدة فوراً)
+        const STORAGE_KEY = 'foyer_kahlawi_menu_v2';
 
         // دالة لتوليد صورة بديلة SVG أنيقة في حال تعذر تحميل الصورة أو كصورة افتراضية نظيفة
         function getFallbackSvg(label, bgHex = '#1e293b', fgHex = '#fbbf24', emoji = '🛒') {
@@ -318,7 +318,7 @@
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
         }
 
-        // بيانات الأقسام والمنتجات الافتراضية الكاملة (الأسعار 0.00 دج)
+        // بيانات الأقسام والمنتجات الافتراضية الكاملة المحدّثة بأسعارك وصورك
         const DEFAULT_CATEGORIES = [
             {
                 id: 'drinks',
@@ -326,28 +326,25 @@
                 icon: '🥤',
                 color: '#0369a1',
                 items: [
-                    // مياه معدنية
-                    { id: 'd1', name: 'ماء صغيرة (0.5 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=400&q=70', emoji: '💧' },
-                    { id: 'd2', name: 'ماء كبير (1.5 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=400&q=70', emoji: '💧' },
-                    { id: 'd3', name: 'ماء (6 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1616118132534-381148898bb4?auto=format&fit=crop&w=400&q=70', emoji: '🫗' },
-                    // مشروبات غازية
-                    { id: 'd4', name: 'كوكا كولا (1 لتر)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
-                    { id: 'd5', name: 'كوكا كولا (33 سل)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
-                    { id: 'd6', name: 'مشروب غازي صغيرة (33 سل)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
-                    { id: 'd7', name: 'مشروب غازي النخلة (1 لتر)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
-                    // عصائر ومشروبات الطاقة
-                    { id: 'd8', name: 'عصير رامي (1.25 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
-                    { id: 'd9', name: 'رامي ميلكي حليب صغير (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
-                    { id: 'd10', name: 'رامي عسل', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=70', emoji: '🍯' },
-                    { id: 'd11', name: 'عصير فروتوس حضنة (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
-                    { id: 'd12', name: 'عصير دايلي (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=400&q=70', emoji: '🍹' },
-                    { id: 'd13', name: 'عصير فيطاجو (24 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
-                    { id: 'd14', name: 'عصير إفرويت كرتون (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
-                    { id: 'd15', name: 'قارورات عصير زجاجية صغيرة', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=400&q=70', emoji: '🍾' },
-                    { id: 'd16', name: 'علب عصير / مشروبات معدنية (كانيت)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
-                    { id: 'd17', name: 'مشروب الطاقة إيزيم (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=70', emoji: '⚡' },
-                    { id: 'd18', name: 'إيزيم قارورة', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=70', emoji: '⚡' },
-                    { id: 'd19', name: 'تي أن تي (TNT)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=70', emoji: '💥' }
+                    { id: 'd1', name: 'ماء صغيرة (0.5 لتر)', sub: 'مياه معدنية', price: 30, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy1rJQppYCLlbD6vzGQNnWJTt62GRz8yxPRn2NMSybABcomMXPKcws73MO&s=10', emoji: '💧' },
+                    { id: 'd2', name: 'ماء كبير (1.5 لتر)', sub: 'مياه معدنية', price: 50, img: 'https://dashboard.almaa.info///storage/waters/01KJ4ZAWGB947N1QEVW55WWNX1.webp', emoji: '💧' },
+                    { id: 'd3', name: 'ماء (6 لتر)', sub: 'مياه معدنية', price: 12, img: 'https://www.osmanmarket.com/us/136/pidwebp600/4590/f132780841625896958081-1.png', emoji: '🫗' },
+                    { id: 'd4', name: 'كوكا كولا (1 لتر)', sub: 'مشروبات غازية', price: 130, img: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
+                    { id: 'd5', name: 'كوكا كولا (33 سل)', sub: 'مشروبات غازية', price: 70, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    { id: 'd6', name: 'مشروب غازي صغيرة (33 سل)', sub: 'مشروبات غازية', price: 60, img: 'https://img.dzbuild.app/68ka7hwfG72OL1KVI7KcU6dTCHksUlyimu97-xtODFM/rs:fit:1000:0:0/q:82/f:webp/aHR0cHM6Ly9jZG4uZHpidWlsZC5hcHAvdXBsb2Fkcy9wcm9kdWN0cy8xMTE3Ny8xMTE3N18xNzkxODEyNDY4XzA2YzExZDVkX2VlNzYxZjgwNGYzMi53ZWJw.webp', emoji: '🥤' },
+                    { id: 'd7', name: 'مشروب غازي النخلة (1 لتر)', sub: 'مشروبات غازية', price: 60, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWKv-HzTtufNuWn7iiwj-HPB-yj37VXKQU8TEEke2zCLLtqRn56wxu33o2&s=10', emoji: '🥤' },
+                    { id: 'd8', name: 'عصير رامي (1.25 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 130, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoYkZ-3DHFZCSEJpLgoUBG74Xoxwd1WNgjqtU-1qX14275VEBB4a9huw63&s=10', emoji: '🧃' },
+                    { id: 'd9', name: 'رامي ميلكي حليب صغير (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 70, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyCqDbXNm63AcSrtDmK3bQ2sR8SWrLNSaDEBX5j6FS68QcfQFtvbwPFBU&s=10', emoji: '🥛' },
+                    { id: 'd10', name: 'رامي عسل', sub: 'عصائر ومشروبات الطاقة', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR23gP0eM6d6SKBT0FPDSvIuLX6XGkZQFrtVAoDE8Nijtrjbgl0l3379g8&s=10', emoji: '🍯' },
+                    { id: 'd11', name: 'عصير فروتوس حضنة (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 130, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkKazgoV52shhMlqkUy3kiWUK_b36kjS7UXCb186o_61tqkjKuZZ-iwQPo&s=10', emoji: '🧃' },
+                    { id: 'd12', name: 'عصير دايلي (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 130, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5j9n9lx-_zgRBWbMd-xLf9rW61V1wJbaMOvsNIK66KOjPDamkE1FzOu4&s=10', emoji: '🍹' },
+                    { id: 'd13', name: 'عصير فيطاجو (24 سل)', sub: 'عصائر ومشروبات الطاقة', price: 30, img: 'https://shopicornermarket.com/wp-content/uploads/2025/04/Photoroom-20250429_130950.png', emoji: '🧃' },
+                    { id: 'd14', name: 'عصير إفرويت كرتون (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 130, img: 'https://www.taibaoline.com/wp-content/uploads/2024/03/PhotoRoom-20230828-160100.webp', emoji: '🧃' },
+                    { id: 'd15', name: 'قارورات عصير زجاجية صغيرة', sub: 'عصائر ومشروبات الطاقة', price: 70, img: 'https://www.cevital-agro-industrie.com/wp-content/uploads/2023/03/jus-en-verre-abricot-orange.jpg', emoji: '🍾' },
+                    { id: 'd16', name: 'علب عصير / مشروبات معدنية (كانيت)', sub: 'عصائر ومشروبات الطاقة', price: 100, img: 'https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    { id: 'd17', name: 'مشروب الطاقة إيزيم (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMiAJew9EhICZpK3oyxRsMrBhnwD8npDzuUjr4zmCjLQ&s=10', emoji: '⚡' },
+                    { id: 'd18', name: 'إيزيم قارورة', sub: 'عصائر ومشروبات الطاقة', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5xgcoOYGhkvLA2rVUTaiaim6TTslWqWGQTa7eL6JJS6_tXJHjPJ29Y6w&s=10', emoji: '⚡' },
+                    { id: 'd19', name: 'تي أن تي (TNT)', sub: 'عصائر ومشروبات الطاقة', price: 89.98, img: 'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/8a9075117873231.607e440679b26.jpg', emoji: '💥' }
                 ]
             },
             {
@@ -356,14 +353,14 @@
                 icon: '🥛',
                 color: '#0f766e',
                 items: [
-                    { id: 'da1', name: 'ياغورت صغير', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
-                    { id: 'da2', name: 'ياغورت ياقو (رطل)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
-                    { id: 'da3', name: 'ياغورت ياقو (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
-                    { id: 'da4', name: 'ياغورت جنينة (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
-                    { id: 'da5', name: 'ياغورت طارتينو (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
-                    { id: 'da6', name: 'صومي حليب', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
-                    { id: 'da7', name: 'جبن', sub: 'الأجبان', price: 0, img: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=70', emoji: '🧀' },
-                    { id: 'da8', name: 'كرام', sub: 'الألبان والأجبان', price: 0, img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=70', emoji: '🍨' }
+                    { id: 'da1', name: 'ياغورت صغير', sub: 'الألبان', price: 30, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwBciKLceX3SpzA17DdrmkRXMbikOhkIbEtJ0F7rNxd8E0rgST648CmSc4&s=10', emoji: '🥛' },
+                    { id: 'da2', name: 'ياغورت ياقو (رطل)', sub: 'الألبان', price: 100, img: 'https://shopicornermarket.com/wp-content/uploads/2024/09/1000116828.jpg', emoji: '🥣' },
+                    { id: 'da3', name: 'ياغورت ياقو (كبيرة)', sub: 'الألبان', price: 150, img: 'https://shopicornermarket.com/wp-content/uploads/2024/09/1000116829.jpg', emoji: '🥣' },
+                    { id: 'da4', name: 'ياغورت جنينة (كبيرة)', sub: 'الألبان', price: 170, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4i4T1zTTf5futKsCS1fsEnknpyI9qnSl2KjTXknjpxol1Bd2zrh91ep8&s=10', emoji: '🥣' },
+                    { id: 'da5', name: 'ياغورت طارتينو (كبيرة)', sub: 'الألبان', price: 170, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXt4YFtKZRE0CvfuZVigGVPlMwEV7ThLjSbq8wutewBj8ET-Si1wImT_Y&s=10', emoji: '🥣' },
+                    { id: 'da6', name: 'صومي حليب', sub: 'الألبان', price: 50, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPaCKhG_JfRvUUQt678rS8KL8eMKYSwl8rYfgEvtvbvaWAaI-H7qKGXry9&s=10', emoji: '🥛' },
+                    { id: 'da7', name: 'جبن', sub: 'الأجبان', price: 20, img: 'https://shopicornermarket.com/wp-content/uploads/2024/09/Photoroom-20240906_1913567E2.jpg', emoji: '🧀' },
+                    { id: 'da8', name: 'كرام', sub: 'الألبان والأجبان', price: 40, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvAXFzRxB5VuiqN9lSnaad_fIPo9iXkBN6tBbBxz-XSlMzoZTITSJnrAk&s=10', emoji: '🍨' }
                 ]
             },
             {
@@ -372,12 +369,12 @@
                 icon: '☕',
                 color: '#7c2d12',
                 items: [
-                    { id: 'c1', name: 'شاي كبير / شاي صغير (جاهز)', sub: 'مشروبات ساخنة', price: 0, img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=70', emoji: '🍵' },
-                    { id: 'c2', name: 'شاي الطوارق (200 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=70', emoji: '🍃' },
-                    { id: 'c3', name: 'شاي الطوارق (250 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=400&q=70', emoji: '🍃' },
-                    { id: 'c4', name: 'شاي السهم (100 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=70', emoji: '🍵' },
-                    { id: 'c5', name: 'شاي مريغل (ميزان)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=400&q=70', emoji: '🌿' },
-                    { id: 'c6', name: 'قهوة', sub: 'قهوة', price: 0, img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=70', emoji: '☕' }
+                    { id: 'c1', name: 'شاي كبير / شاي صغير (جاهز)', sub: 'مشروبات ساخنة', price: 50, img: 'https://upload.wikimedia.org/wikipedia/commons/3/35/Tea_in_sahara%28algerian_desert%29.jpg?utm_source=ar.wikipedia.org&utm_campaign=index&utm_content=original', emoji: '🍵' },
+                    { id: 'c2', name: 'شاي الطوارق (200 غ)', sub: 'شاي', price: 360, img: 'https://corailmarket.com/28479-large_default/%D8%B4%D8%A7%D9%8A-%D8%A3%D8%AE%D8%B6%D8%B1-%D8%B4%D8%B9%D9%8A%D8%B1%D8%A7%D8%AA-%D8%B1%D9%81%D9%8A%D8%B9%D8%A9-%D8%B6%D9%8A%D8%A7%D9%81-200-%D8%BA.jpg', emoji: '🍃' },
+                    { id: 'c3', name: 'شاي الطوارق (250 غ)', sub: 'شاي', price: 450, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBTbUfnPpWqOrRLEHHJaTtXp6WYqcYX-HNf4Y5M6JGGxqTA1FPyLDBIO8&s=10', emoji: '🍃' },
+                    { id: 'c4', name: 'شاي السهم (100 غ)', sub: 'شاي', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSms_bMYHKeNxxmCbhnXJVHL2rTxothVUCHFHCRoR4smfUodb069ThbPNQu&s=10', emoji: '🍵' },
+                    { id: 'c5', name: 'شاي مريغل (ميزان)', sub: 'شاي', price: 1900, img: 'https://media.zid.store/751db8d1-3667-408a-a61c-dae4a2d767a0/5d5b4f1d-e51f-4f78-a966-ecd6cdbd214b.png', emoji: '🌿' },
+                    { id: 'c6', name: 'قهوة', sub: 'قهوة', price: 260, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQLpaXxT721KzfKq1zeES_2TEfp-QCze7E7U1ebftzjcDqRfNhNGkmwCyo&s=10', emoji: '☕' }
                 ]
             },
             {
@@ -386,18 +383,16 @@
                 icon: '🍪',
                 color: '#b45309',
                 items: [
-                    // بسكويت وقاطو
-                    { id: 's1', name: 'بسكويت بيمو تانغو', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
-                    { id: 's2', name: 'بسكويت بيمو بسوس', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
-                    { id: 's3', name: 'قاطو بيمو غاليت / صويحة', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
-                    { id: 's4', name: 'قاطو كول صغير (Kool)', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
-                    { id: 's5', name: 'مادلين أوبارج', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=400&q=70', emoji: '🧁' },
-                    { id: 's6', name: 'مادلين', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=400&q=70', emoji: '🧁' },
-                    { id: 's7', name: 'كايك دوودي (Cake Doodi)', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=70', emoji: '🍰' },
-                    // مقرمشات وحلويات تقليدية ومنوعة
-                    { id: 's8', name: 'حلوى الترك', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=400&q=70', emoji: '🍬' },
-                    { id: 's9', name: 'كاوكاو مملح', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1567892320421-1c657571ea4e?auto=format&fit=crop&w=400&q=70', emoji: '🥜' },
-                    { id: 's10', name: 'علك فلوريدا', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=400&q=70', emoji: '🍬' }
+                    { id: 's1', name: 'بسكويت بيمو تانغو', sub: 'بسكويت وقاطو', price: 150, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTC0Po6Q0LSEP_MmVZQc3Zri9byiGar1EZbnuoka5KVqw&s=10', emoji: '🍪' },
+                    { id: 's2', name: 'بسكويت بيمو بسوس', sub: 'بسكويت وقاطو', price: 130, img: 'https://groupebimo.com/sites/default/files/images/products/bimo_choco_pesos.fw_.png', emoji: '🍪' },
+                    { id: 's3', name: 'قاطو بيمو غاليت / صويحة', sub: 'بسكويت وقاطو', price: 140, img: 'https://cdn.elitihadcom.dz/wp-content/uploads/2020/02/77777.jpeg', emoji: '🍪' },
+                    { id: 's4', name: 'قاطو كول صغير (Kool)', sub: 'بسكويت وقاطو', price: 30, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuX2cqKCO9xJlJJXgehVRFE_MeCsD7eKGfLFLKlkB6WbqGOIyIDsn00QY&s=10', emoji: '🍪' },
+                    { id: 's5', name: 'مادلين أوبارج', sub: 'بسكويت وقاطو', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHas3M-aVX-Oytmq7VHrLPktes0aagIFaNTZuXDXcI1EvaAAO0ad1ah3k&s=10', emoji: '🧁' },
+                    { id: 's6', name: 'مادلين', sub: 'بسكويت وقاطو', price: 0, img: '', emoji: '🧁' },
+                    { id: 's7', name: 'كايك دوودي (Cake Doodi)', sub: 'بسكويت وقاطو', price: 0, img: '', emoji: '🍰' },
+                    { id: 's8', name: 'حلوى الترك', sub: 'مقرمشات وحلويات تقليدية', price: 1000, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJweiogNK_rC-XFkA92c_TN1pM22Ui0jbb0Ez-23-eEhn8Vc-tpE1gwCo&s=10', emoji: '🍬' },
+                    { id: 's9', name: 'كاوكاو مملح', sub: 'مقرمشات وحلويات تقليدية', price: 750, img: 'https://cdn.youcan.shop/stores/f36e17f6b1661927bd0c095b897b749f/products/67cByksGJ7K9LPKbpa9wE9q3l0oHqYOgTOpIrXbJ.jpeg', emoji: '🥜' },
+                    { id: 's10', name: 'علك فلوريدا', sub: 'مقرمشات وحلويات تقليدية', price: 50, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6BIGahgoBtXOd3GkORT70y4Ax8GmEsspnFtjHlZQk6A&s=10', emoji: '🍬' }
                 ]
             },
             {
@@ -406,23 +401,21 @@
                 icon: '🥫',
                 color: '#991b1b',
                 items: [
-                    // المصبرات
-                    { id: 'g1', name: 'طماطم مصبرة (1/6)', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=70', emoji: '🍅' },
-                    { id: 'g2', name: 'هريسة (1/6)', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=70', emoji: '🌶️' },
-                    { id: 'g3', name: 'تونة طماطم', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
-                    { id: 'g4', name: 'تونة زيت', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
-                    // العجائن والحبوب والأساسيات
-                    { id: 'g5', name: 'أرز مفور (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
-                    { id: 'g6', name: 'أرز أبيض (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
-                    { id: 'g7', name: 'مقرون (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=400&q=70', emoji: '🍝' },
-                    { id: 'g8', name: 'سباغيتي', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=400&q=70', emoji: '🍝' },
-                    { id: 'g9', name: 'عدس (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=400&q=70', emoji: '🫘' },
-                    { id: 'g10', name: 'لوبيا (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=400&q=70', emoji: '🫘' },
-                    { id: 'g11', name: 'سكر كريستال (1 كغ)', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=400&q=70', emoji: '🧂' },
-                    { id: 'g12', name: 'فرينة', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=400&q=70', emoji: '🌾' },
-                    { id: 'g13', name: 'ملح', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=400&q=70', emoji: '🧂' },
-                    { id: 'g14', name: 'جومبو', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=70', emoji: '🍲' },
-                    { id: 'g15', name: 'خل (قارورات شفافة بغطاء أخضر وأحمر)', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1585670210693-e8fdd16b142e?auto=format&fit=crop&w=400&q=70', emoji: '🍶' }
+                    { id: 'g1', name: 'طماطم مصبرة (1/6)', sub: 'المصبرات', price: 90, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEk5QSJTYS7WNg3KOGYANLcJlR99kWFG0LPu7ar5ub4NROzDDCDOMXlrI&s=10', emoji: '🍅' },
+                    { id: 'g2', name: 'هريسة (1/6)', sub: 'المصبرات', price: 90, img: 'https://shopicornermarket.com/wp-content/uploads/2024/11/1000124020.png', emoji: '🌶️' },
+                    { id: 'g3', name: 'تونة طماطم', sub: 'المصبرات', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaJdNQReHXPhW2BJbeg7CyTAcAp5v76dt-uACpl1qwatFoTU9_kHY1EKY&s=10', emoji: '🥫' },
+                    { id: 'g4', name: 'تونة زيت', sub: 'المصبرات', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP7L7j1xCGze_Mn_dmRjVlbyWWbGe7OuBaTMKpvljYUvCtdkOFjba_CKva&s=10', emoji: '🥫' },
+                    { id: 'g5', name: 'أرز مفور (500 غ)', sub: 'العجائن والحبوب', price: 100, img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
+                    { id: 'g6', name: 'أرز أبيض (500 غ)', sub: 'العجائن والحبوب', price: 100, img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
+                    { id: 'g7', name: 'مقرون (500 غ)', sub: 'العجائن والحبوب', price: 100, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk2aJyyEiLAR4F--sPEJnh5sJWaxzS4C7Q0_4-dno1lU1xipYrm9mrRck&s=10', emoji: '🍝' },
+                    { id: 'g8', name: 'سباغيتي', sub: 'العجائن والحبوب', price: 100, img: 'https://shopicornermarket.com/wp-content/uploads/2024/07/Sim-spaghetti-.jpg', emoji: '🍝' },
+                    { id: 'g9', name: 'عدس (500 غ)', sub: 'العجائن والحبوب', price: 150, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvCy5MHF4jsfsFeB9XVh2PjUcV9nEc7QaBXXd9TVqc0cMSIEj-VgwjJQQ&s=10', emoji: '🫘' },
+                    { id: 'g10', name: 'لوبيا (500 غ)', sub: 'العجائن والحبوب', price: 260, img: 'https://cdn.youcan.shop/stores/6359553123207432621e5a1818710578/products/0mL19eS7dU1y8gGHCPBZU9LRdoD2aoXFeBefbZLn.jpg', emoji: '🫘' },
+                    { id: 'g11', name: 'سكر كريستال (1 كغ)', sub: 'الأساسيات', price: 95, img: 'https://www.cevital-agro-industrie.com/wp-content/uploads/2023/02/sucre-blanc-whitebg.png', emoji: '🧂' },
+                    { id: 'g12', name: 'فرينة', sub: 'الأساسيات', price: 80, img: 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=400&q=70', emoji: '🌾' },
+                    { id: 'g13', name: 'ملح', sub: 'الأساسيات', price: 50, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx8WE06G-YW-LC7Fm2kZYFdw1HcKWEPz3-qoUQRSYcl8c-FF0KJTJT5wU&s=10', emoji: '🧂' },
+                    { id: 'g14', name: 'جومبو', sub: 'الأساسيات', price: 20, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS57XGH7xm_g0MkDX-PHTUa-QLBoZpvhIKVS_g9kU3fLdXCz4-740ZeuUM&s=10', emoji: '🍲' },
+                    { id: 'g15', name: 'خل (قارورات شفافة بغطاء أخضر وأحمر)', sub: 'الأساسيات', price: 100, img: 'https://res.cloudinary.com/pasa-app/image/upload/v1727813439/pyyw8udctp9sznvvqumz.jpg', emoji: '🍶' }
                 ]
             },
             {
@@ -431,11 +424,11 @@
                 icon: '🥪',
                 color: '#c2410c',
                 items: [
-                    { id: 'sw1', name: 'فريت أوملات', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=70', emoji: '🍟' },
-                    { id: 'sw2', name: 'بيض (2 حبات + إضافات: كاشير، فرماج، تونة حسب الاختيار)', sub: 'وجبات خفيفة', price: 0, img: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=70', emoji: '🍳' },
-                    { id: 'sw3', name: 'سندويش كاشير + فرماج', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
-                    { id: 'sw4', name: 'سندويش تونة + فرماج', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1554433607-66b5efe9d304?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
-                    { id: 'sw5', name: 'كاشير / باتي حار / باتي فرماج', sub: 'وجبات خفيفة', price: 0, img: 'https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=400&q=70', emoji: '🌭' }
+                    { id: 'sw1', name: 'فريت أوملات', sub: 'سندويشات', price: 0, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw035dahMzDeSbgNN4gElJjsa6CQFeyJkXuUJgrPjwXixs1FShCbIvMZVU&s=10', emoji: '🍟' },
+                    { id: 'sw2', name: 'بيض (2 حبات + إضافات: كاشير، فرماج، تونة حسب الاختيار)', sub: 'وجبات خفيفة', price: 70, img: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=70', emoji: '🍳' },
+                    { id: 'sw3', name: 'سندويش كاشير + فرماج', sub: 'سندويشات', price: 90, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
+                    { id: 'sw4', name: 'سندويش تونة + فرماج', sub: 'سندويشات', price: 150, img: 'https://images.unsplash.com/photo-1554433607-66b5efe9d304?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
+                    { id: 'sw5', name: 'كاشير / باتي حار / باتي فرماج', sub: 'وجبات خفيفة', price: 750, img: 'https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=400&q=70', emoji: '🌭' }
                 ]
             },
             {
@@ -444,17 +437,15 @@
                 icon: '🧹',
                 color: '#1d4ed8',
                 items: [
-                    // مساحيق ومواد التنظيف
-                    { id: 'cl1', name: 'صابون بودرة أومو / إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=70', emoji: '🫧' },
-                    { id: 'cl2', name: 'صابون تاست إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=400&q=70', emoji: '🧼' },
-                    { id: 'cl3', name: 'جافيل', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=70', emoji: '🧴' },
-                    { id: 'cl4', name: 'معطر', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=400&q=70', emoji: '🌸' },
-                    // أدوات ومستلزمات التنظيف
-                    { id: 'cl5', name: 'أكياس قمامة (80 لتر / سونطراك)', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=400&q=70', emoji: '🗑️' },
-                    { id: 'cl6', name: 'مكانسة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=70', emoji: '🧹' },
-                    { id: 'cl7', name: 'عصى مكنسة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=400&q=70', emoji: '🧹' },
-                    { id: 'cl8', name: 'ممسحة أرضيات (فريطوار)', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=400&q=70', emoji: '🧽' },
-                    { id: 'cl9', name: 'فُرَش تنظيف / جفافة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=400&q=70', emoji: '🧽' }
+                    { id: 'cl1', name: 'صابون بودرة أومو / إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 130, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIqLl7zFx579jk5fRXUS2GGsif-kmHK1RNSunMT-MrQLxTVOgd25eZes0&s=10', emoji: '🫧' },
+                    { id: 'cl2', name: 'صابون تاست إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 100, img: 'https://asgsalgeria.com/wp-content/uploads/2021/11/Savon-En-Poudre-Multi-Usage-Festival-De-Parfum-1.6Kg-Test.jpg', emoji: '🧼' },
+                    { id: 'cl3', name: 'جافيل', sub: 'مساحيق ومواد التنظيف', price: 130, img: 'https://www.butigon.com/104-large_default/lejia-javel-doz-900ml.jpg', emoji: '🧴' },
+                    { id: 'cl4', name: 'معطر', sub: 'مساحيق ومواد التنظيف', price: 150, img: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=400&q=70', emoji: '🌸' },
+                    { id: 'cl5', name: 'أكياس قمامة (80 لتر / سونطراك)', sub: 'أدوات ومستلزمات التنظيف', price: 30, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGdGmVnvWwS9Rp_EfH65a3-Cp5p6e00Bq-e8BUswm5lpXPuHe0WF9-kJ8&s=10', emoji: '🗑️' },
+                    { id: 'cl6', name: 'مكانسة', sub: 'أدوات ومستلزمات التنظيف', price: 150, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJNf2yU7We8EapEXE_dUAYJypmJI3wMpyTYkLpYPPn4TXk-GeQ0_Bu_XRn&s=10', emoji: '🧹' },
+                    { id: 'cl7', name: 'عصى مكنسة', sub: 'أدوات ومستلزمات التنظيف', price: 150, img: 'https://media.mapp.sa/413353/1630427222_F4CB9BB7-B6AC-4E5F-A24A-10B7FAEE00A8.jpeg', emoji: '🧹' },
+                    { id: 'cl8', name: 'ممسحة أرضيات (فريطوار)', sub: 'أدوات ومستلزمات التنظيف', price: 150, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToacpADWR1IV-kwJWfGaarrWCQ9NMX8Rr9UWXPFLmiI5E4XjAQ_RHHm4k&s=10', emoji: '🧽' },
+                    { id: 'cl9', name: 'فُرَش تنظيف / جفافة', sub: 'أدوات ومستلزمات التنظيف', price: 150, img: 'https://www.raneen.com/media/catalog/product/d/s/dsc_9677_p8lihxq7sfzjoxxz.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=700&width=700&canvas=700:700', emoji: '🧽' }
                 ]
             },
             {
@@ -463,12 +454,12 @@
                 icon: '🧴',
                 color: '#6d28d9',
                 items: [
-                    { id: 'pc1', name: 'شامبو', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=70', emoji: '🧴' },
-                    { id: 'pc2', name: 'صابون', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=400&q=70', emoji: '🧼' },
-                    { id: 'pc3', name: 'مناديل مبللة (كبيرة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=400&q=70', emoji: '🧻' },
-                    { id: 'pc4', name: 'مناديل مبللة (صغيرة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=400&q=70', emoji: '🧻' },
-                    { id: 'pc5', name: 'جوتابل حلاقة (شفرات حلاقة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=400&q=70', emoji: '🪒' },
-                    { id: 'pc6', name: 'شفرات حلاقة', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=400&q=70', emoji: '🪒' }
+                    { id: 'pc1', name: 'شامبو', sub: 'العناية الشخصية', price: 150, img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=70', emoji: '🧴' },
+                    { id: 'pc2', name: 'صابون', sub: 'العناية الشخصية', price: 50, img: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=400&q=70', emoji: '🧼' },
+                    { id: 'pc3', name: 'مناديل مبللة (كبيرة)', sub: 'العناية الشخصية', price: 120, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2fovms8zocZJu6ID1Me_kLsOIyxeEIslvTY7aWxKGBLnw9z1g7a7agcI&s=10', emoji: '🧻' },
+                    { id: 'pc4', name: 'مناديل مبللة (صغيرة)', sub: 'العناية الشخصية', price: 50, img: 'https://www.multipharma.be/on/demandware.static/-/Sites-multi-catalog-master/default/dw5f92d471/7/9/4/f/794fd2f3714fc37887764a62ea8b0463b95003e6_000000000009017720.jpg', emoji: '🧻' },
+                    { id: 'pc5', name: 'جوتابل حلاقة (شفرات حلاقة)', sub: 'العناية الشخصية', price: 50, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkvQmGweZ93EmrIL7JbUih3odmGGfklUZZpsK7_ZiQspEW_MtC-ysym4eW&s=10', emoji: '🪒' },
+                    { id: 'pc6', name: 'شفرات حلاقة', sub: 'العناية الشخصية', price: 15, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQshG1wD44G7q8cwgerHzi65oH3f4qw7qZ_x2lnCnryNn8qKUQOgv0WIIQ&s=10', emoji: '🪒' }
                 ]
             },
             {
@@ -477,9 +468,9 @@
                 icon: '💡',
                 color: '#334155',
                 items: [
-                    { id: 'hm1', name: 'مصباح LED', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1550985616-10810253b84d?auto=format&fit=crop&w=400&q=70', emoji: '💡' },
-                    { id: 'hm2', name: 'مصباح أصفر', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=400&q=70', emoji: '💡' },
-                    { id: 'hm3', name: 'ألمنيوم (ورق ألمنيوم)', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1606859191214-25806e8e2423?auto=format&fit=crop&w=400&q=70', emoji: '🧻' }
+                    { id: 'hm1', name: 'مصباح LED', sub: 'مستلزمات منزلية', price: 150, img: 'https://energical.com/wp-content/uploads/2025/03/Lampe-LED-crepusculaire-300x300.webp', emoji: '💡' },
+                    { id: 'hm2', name: 'مصباح أصفر', sub: 'مستلزمات منزلية', price: 80, img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx1iDVRxqlIgOsmq_N0SXSGFgYMoO_Utjw02NTVnfal7HhomYcNdLUCl8&s=10', emoji: '💡' },
+                    { id: 'hm3', name: 'ألمنيوم (ورق ألمنيوم)', sub: 'مستلزمات منزلية', price: 90, img: 'https://static.esska.de/shop-shared-objects/bilder/lbilder/70999900_1441794371_std.jpg', emoji: '🧻' }
                 ]
             }
         ];
