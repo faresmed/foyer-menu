@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منيو فوايي الإقامة الجامعية 1000 سرير كحلاوي العيد</title>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        amberGold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* إخفاء شريط التمرير مع الحفاظ على التمرير السلس في تبويبات الفئات */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* تنسيقات الطباعة لكود QR */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #qrPrintArea, #qrPrintArea * {
+                visibility: visible;
+            }
+            #qrPrintArea {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                text-align: center;
+                background: white;
+                padding: 40px;
+                border: 2px solid #0f172a;
+                border-radius: 16px;
+            }
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- الترويسة (Header) -->
+    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b-4 border-amberGold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                
+                <!-- الشعار واسم المحل -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amberGold-400 to-amberGold-600 flex items-center justify-center shadow-md shrink-0">
+                        <svg class="w-7 h-7 text-navy-950" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white leading-tight">
+                            فوايي الإقامة الجامعية <span class="text-amberGold-400">1000 سرير</span> كحلاوي العيد
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">القائمة الإلكترونية التفاعلية للأسعار والمنتجات</p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم السريعة (QR + وضع التعديل) -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- زر عرض كود QR -->
+                    <button id="openQrBtn" class="flex items-center gap-2 bg-amberGold-500 hover:bg-amberGold-400 text-navy-950 font-bold px-4 py-2 rounded-xl transition shadow-md text-sm cursor-pointer">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                        </svg>
+                        <span>كود QR للمنيو</span>
+                    </button>
+
+                    <!-- مفتاح وضع التعديل / إدارة الأسعار -->
+                    <label class="flex items-center gap-2.5 bg-navy-800 border border-slate-700 hover:border-amberGold-500/60 px-3.5 py-2 rounded-xl cursor-pointer transition select-none">
+                        <div class="relative">
+                            <input type="checkbox" id="editModeToggle" class="sr-only peer">
+                            <div class="w-10 h-5 bg-slate-600 rounded-full peer peer-checked:bg-amberGold-500 transition"></div>
+                            <div class="absolute top-0.5 right-0.5 w-4 h-4 bg-white rounded-full shadow transition peer-checked:-translate-x-5"></div>
+                        </div>
+                        <span class="text-xs sm:text-sm font-bold text-slate-100">وضع التعديل</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- شريط البحث الفوري -->
+            <div class="mt-4 relative">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="ابحث عن أي منتج بالاسم (مثال: رامي، كوكا كولا، بيمو، ياغورت، شاي، أرز...) "
+                    class="w-full bg-navy-800/90 text-white placeholder-slate-400 border border-slate-700 focus:border-amberGold-400 focus:ring-2 focus:ring-amberGold-400/30 rounded-xl py-2.5 pr-11 pl-10 outline-none transition text-sm sm:text-base"
+                >
+                <svg class="w-5 h-5 text-amberGold-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <button id="clearSearchBtn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition" title="مسح البحث">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- تبويبات الفئات للتنقل السريع -->
+        <nav class="bg-navy-950/70 border-t border-slate-800">
+            <div id="categoryTabs" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- يتم توليد التبويبات ديناميكياً بواسطة JavaScript -->
+            </div>
+        </nav>
+    </header>
+
+    <!-- شريط أدوات وضع الإدارة (يظهر فقط عند تفعيل وضع التعديل) -->
+    <div id="adminToolbar" class="hidden bg-amber-50 border-b border-amber-200 shadow-sm sticky top-[168px] sm:top-[156px] z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-amber-900">
+                <svg class="w-5 h-5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                <span class="text-xs sm:text-sm font-bold">وضع التعديل مفعّل: عدّل الأسعار أو روابط الصور مباشرة وسيتم الحفظ تلقائياً.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="saveAllBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg transition shadow-sm flex items-center gap-1.5">
+                    <span>حفظ الآن</span>
+                </button>
+                <button id="exportJsonBtn" class="bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg transition shadow-sm flex items-center gap-1.5">
+                    <span>تصدير JSON</span>
+                </button>
+                <label class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg transition shadow-sm cursor-pointer flex items-center gap-1.5">
+                    <span>استيراد JSON</span>
+                    <input type="file" id="importJsonInput" accept="application/json" class="hidden">
+                </label>
+                <button id="resetPricesBtn" class="bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg transition shadow-sm">
+                    إعادة ضبط (0.00 دج)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
+        
+        <!-- إحصائية سريعة -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div id="resultsCount" class="text-sm font-semibold text-slate-600 bg-white border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
+                جاري تحميل المنتجات...
+            </div>
+            <div class="text-xs text-slate-500 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                <span>الأسعار بالدينار الجزائري (دج)</span>
+            </div>
+        </div>
+
+        <!-- حاوية الأقسام والمنتجات -->
+        <div id="menuContainer" class="space-y-10">
+            <!-- يتم توليد الأقسام والبطاقات ديناميكياً بواسطة JavaScript -->
+        </div>
+
+        <!-- رسالة في حالة عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-slate-300">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-700">لم يتم العثور على أي منتج مطابق</h3>
+            <p class="text-sm text-slate-500 mt-1">جرّب البحث بكلمة أخرى أو تصفح جميع الأقسام.</p>
+        </div>
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-navy-900 text-slate-300 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="font-bold text-white text-sm sm:text-base">
+                فوايي الإقامة الجامعية <span class="text-amberGold-400">1000 سرير</span> كحلاوي العيد
+            </p>
+            <p class="text-xs text-slate-400 mt-1">جميع التعديلات على الأسعار تُحفظ تلقائياً داخل متصفحك (LocalStorage).</p>
+        </div>
+    </footer>
+
+    <!-- نافذة كود QR المنبثقة (Modal) -->
+    <div id="qrModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+            <button id="closeQrBtn" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div id="qrPrintArea" class="text-center">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amberGold-500/15 text-amberGold-600 mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-extrabold text-navy-900">امسح الكود لتصفح المنيو</h2>
+                <p class="text-sm font-semibold text-amberGold-600 mt-1">فوايي الإقامة الجامعية 1000 سرير كحلاوي العيد</p>
+                
+                <div class="my-5 p-4 bg-white border-2 border-navy-900 rounded-2xl inline-block shadow-sm">
+                    <img id="qrImage" src="" alt="QR Code" class="w-56 h-56 mx-auto rounded-lg">
+                </div>
+                
+                <p id="qrUrlText" class="text-xs text-slate-500 break-all px-2"></p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <button id="printQrBtn" class="bg-navy-900 hover:bg-navy-800 text-white font-bold py-2.5 px-4 rounded-xl transition text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                    </svg>
+                    طباعة الكود
+                </button>
+                <a id="downloadQrBtn" href="#" download="qr-menu-foyer.png" target="_blank" class="bg-amberGold-500 hover:bg-amberGold-400 text-navy-950 font-bold py-2.5 px-4 rounded-xl transition text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    تحميل الصورة
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل رابط الصورة (Modal) -->
+    <div id="imageModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <h3 class="text-lg font-extrabold text-navy-900 mb-1">تغيير صورة المنتج</h3>
+            <p id="imageModalProductName" class="text-sm text-amberGold-600 font-bold mb-4"></p>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">رابط الصورة الجديدة (URL):</label>
+            <input type="url" id="imageUrlInput" placeholder="https://example.com/image.jpg" class="w-full border border-slate-300 focus:border-amberGold-500 focus:ring-2 focus:ring-amberGold-400/30 rounded-xl px-3.5 py-2.5 text-sm outline-none mb-4" dir="ltr">
+            <div class="flex items-center justify-end gap-2">
+                <button id="cancelImageBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+                <button id="saveImageBtn" class="px-4 py-2 rounded-xl bg-amberGold-500 hover:bg-amberGold-400 text-navy-950 font-bold text-sm transition">حفظ الصورة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد مخصصة (بدلاً من confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900">تأكيد إعادة الضبط</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-5">هل أنت متأكد من إعادة جميع الأسعار إلى <span class="font-bold">0.00 دج</span> واستعادة الصور الافتراضية؟</p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="cancelConfirmBtn" class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+                <button id="acceptConfirmBtn" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">نعم، إعادة الضبط</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار Toast عائم -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900 text-white px-5 py-2.5 rounded-full shadow-xl border border-amberGold-500/50 text-sm font-bold flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+        <span class="w-2 h-2 rounded-full bg-amberGold-400"></span>
+        <span id="toastMessage">تم الحفظ بنجاح</span>
+    </div>
+
+    <script>
+        // مفتاح التخزين المحلي في المتصفح
+        const STORAGE_KEY = 'foyer_kahlawi_menu_v1';
+
+        // دالة لتوليد صورة بديلة SVG أنيقة في حال تعذر تحميل الصورة أو كصورة افتراضية نظيفة
+        function getFallbackSvg(label, bgHex = '#1e293b', fgHex = '#fbbf24', emoji = '🛒') {
+            const safeLabel = encodeURIComponent(label.slice(0, 18));
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+                    <defs>
+                        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${bgHex}"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="280" fill="url(#g)"/>
+                    <circle cx="200" cy="115" r="52" fill="${fgHex}" fill-opacity="0.14"/>
+                    <text x="200" y="132" font-size="52" text-anchor="middle" font-family="Arial, sans-serif">${emoji}</text>
+                    <text x="200" y="210" font-size="22" font-weight="bold" fill="#f8fafc" text-anchor="middle" font-family="Cairo, Arial, sans-serif">${safeLabel}</text>
+                </svg>`;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        // بيانات الأقسام والمنتجات الافتراضية الكاملة (الأسعار 0.00 دج)
+        const DEFAULT_CATEGORIES = [
+            {
+                id: 'drinks',
+                title: 'أولاً: المشروبات والعصائر والمياه',
+                icon: '🥤',
+                color: '#0369a1',
+                items: [
+                    // مياه معدنية
+                    { id: 'd1', name: 'ماء صغيرة (0.5 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1548839140-29a749e1bc4e?auto=format&fit=crop&w=400&q=70', emoji: '💧' },
+                    { id: 'd2', name: 'ماء كبير (1.5 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=400&q=70', emoji: '💧' },
+                    { id: 'd3', name: 'ماء (6 لتر)', sub: 'مياه معدنية', price: 0, img: 'https://images.unsplash.com/photo-1616118132534-381148898bb4?auto=format&fit=crop&w=400&q=70', emoji: '🫗' },
+                    // مشروبات غازية
+                    { id: 'd4', name: 'كوكا كولا (1 لتر)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
+                    { id: 'd5', name: 'كوكا كولا (33 سل)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    { id: 'd6', name: 'مشروب غازي صغيرة (33 سل)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
+                    { id: 'd7', name: 'مشروب غازي النخلة (1 لتر)', sub: 'مشروبات غازية', price: 0, img: 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=400&q=70', emoji: '🥤' },
+                    // عصائر ومشروبات الطاقة
+                    { id: 'd8', name: 'عصير رامي (1.25 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
+                    { id: 'd9', name: 'رامي ميلكي حليب صغير (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
+                    { id: 'd10', name: 'رامي عسل', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=70', emoji: '🍯' },
+                    { id: 'd11', name: 'عصير فروتوس حضنة (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
+                    { id: 'd12', name: 'عصير دايلي (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=400&q=70', emoji: '🍹' },
+                    { id: 'd13', name: 'عصير فيطاجو (24 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
+                    { id: 'd14', name: 'عصير إفرويت كرتون (1 لتر)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=400&q=70', emoji: '🧃' },
+                    { id: 'd15', name: 'قارورات عصير زجاجية صغيرة', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=400&q=70', emoji: '🍾' },
+                    { id: 'd16', name: 'علب عصير / مشروبات معدنية (كانيت)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    { id: 'd17', name: 'مشروب الطاقة إيزيم (33 سل)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=70', emoji: '⚡' },
+                    { id: 'd18', name: 'إيزيم قارورة', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=400&q=70', emoji: '⚡' },
+                    { id: 'd19', name: 'تي أن تي (TNT)', sub: 'عصائر ومشروبات الطاقة', price: 0, img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=400&q=70', emoji: '💥' }
+                ]
+            },
+            {
+                id: 'dairy',
+                title: 'ثانياً: الألبان والأجبان',
+                icon: '🥛',
+                color: '#0f766e',
+                items: [
+                    { id: 'da1', name: 'ياغورت صغير', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
+                    { id: 'da2', name: 'ياغورت ياقو (رطل)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
+                    { id: 'da3', name: 'ياغورت ياقو (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
+                    { id: 'da4', name: 'ياغورت جنينة (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
+                    { id: 'da5', name: 'ياغورت طارتينو (كبيرة)', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?auto=format&fit=crop&w=400&q=70', emoji: '🥣' },
+                    { id: 'da6', name: 'صومي حليب', sub: 'الألبان', price: 0, img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=400&q=70', emoji: '🥛' },
+                    { id: 'da7', name: 'جبن', sub: 'الأجبان', price: 0, img: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=400&q=70', emoji: '🧀' },
+                    { id: 'da8', name: 'كرام', sub: 'الألبان والأجبان', price: 0, img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=400&q=70', emoji: '🍨' }
+                ]
+            },
+            {
+                id: 'coffee_tea',
+                title: 'ثالثاً: القهوة والشاي',
+                icon: '☕',
+                color: '#7c2d12',
+                items: [
+                    { id: 'c1', name: 'شاي كبير / شاي صغير (جاهز)', sub: 'مشروبات ساخنة', price: 0, img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=400&q=70', emoji: '🍵' },
+                    { id: 'c2', name: 'شاي الطوارق (200 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=400&q=70', emoji: '🍃' },
+                    { id: 'c3', name: 'شاي الطوارق (250 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=400&q=70', emoji: '🍃' },
+                    { id: 'c4', name: 'شاي السهم (100 غ)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=70', emoji: '🍵' },
+                    { id: 'c5', name: 'شاي مريغل (ميزان)', sub: 'شاي', price: 0, img: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=400&q=70', emoji: '🌿' },
+                    { id: 'c6', name: 'قهوة', sub: 'قهوة', price: 0, img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=70', emoji: '☕' }
+                ]
+            },
+            {
+                id: 'sweets',
+                title: 'رابعاً: الحلويات والبسكويت والمقرمشات',
+                icon: '🍪',
+                color: '#b45309',
+                items: [
+                    // بسكويت وقاطو
+                    { id: 's1', name: 'بسكويت بيمو تانغو', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
+                    { id: 's2', name: 'بسكويت بيمو بسوس', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
+                    { id: 's3', name: 'قاطو بيمو غاليت / صويحة', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1548365328-8c6db3220e4c?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
+                    { id: 's4', name: 'قاطو كول صغير (Kool)', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=400&q=70', emoji: '🍪' },
+                    { id: 's5', name: 'مادلين أوبارج', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=400&q=70', emoji: '🧁' },
+                    { id: 's6', name: 'مادلين', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=400&q=70', emoji: '🧁' },
+                    { id: 's7', name: 'كايك دوودي (Cake Doodi)', sub: 'بسكويت وقاطو', price: 0, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=70', emoji: '🍰' },
+                    // مقرمشات وحلويات تقليدية ومنوعة
+                    { id: 's8', name: 'حلوى الترك', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=400&q=70', emoji: '🍬' },
+                    { id: 's9', name: 'كاوكاو مملح', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1567892320421-1c657571ea4e?auto=format&fit=crop&w=400&q=70', emoji: '🥜' },
+                    { id: 's10', name: 'علك فلوريدا', sub: 'مقرمشات وحلويات تقليدية', price: 0, img: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=400&q=70', emoji: '🍬' }
+                ]
+            },
+            {
+                id: 'groceries',
+                title: 'خامساً: المواد الغذائية الأساسية والمعلبات',
+                icon: '🥫',
+                color: '#991b1b',
+                items: [
+                    // المصبرات
+                    { id: 'g1', name: 'طماطم مصبرة (1/6)', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=400&q=70', emoji: '🍅' },
+                    { id: 'g2', name: 'هريسة (1/6)', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=70', emoji: '🌶️' },
+                    { id: 'g3', name: 'تونة طماطم', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    { id: 'g4', name: 'تونة زيت', sub: 'المصبرات', price: 0, img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=70', emoji: '🥫' },
+                    // العجائن والحبوب والأساسيات
+                    { id: 'g5', name: 'أرز مفور (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
+                    { id: 'g6', name: 'أرز أبيض (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=400&q=70', emoji: '🍚' },
+                    { id: 'g7', name: 'مقرون (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=400&q=70', emoji: '🍝' },
+                    { id: 'g8', name: 'سباغيتي', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=400&q=70', emoji: '🍝' },
+                    { id: 'g9', name: 'عدس (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=400&q=70', emoji: '🫘' },
+                    { id: 'g10', name: 'لوبيا (500 غ)', sub: 'العجائن والحبوب', price: 0, img: 'https://images.unsplash.com/photo-1551462147-37885acc36f1?auto=format&fit=crop&w=400&q=70', emoji: '🫘' },
+                    { id: 'g11', name: 'سكر كريستال (1 كغ)', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1581441363689-1f3c3c414635?auto=format&fit=crop&w=400&q=70', emoji: '🧂' },
+                    { id: 'g12', name: 'فرينة', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1627485937980-221c88ac04f9?auto=format&fit=crop&w=400&q=70', emoji: '🌾' },
+                    { id: 'g13', name: 'ملح', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?auto=format&fit=crop&w=400&q=70', emoji: '🧂' },
+                    { id: 'g14', name: 'جومبو', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=70', emoji: '🍲' },
+                    { id: 'g15', name: 'خل (قارورات شفافة بغطاء أخضر وأحمر)', sub: 'الأساسيات', price: 0, img: 'https://images.unsplash.com/photo-1585670210693-e8fdd16b142e?auto=format&fit=crop&w=400&q=70', emoji: '🍶' }
+                ]
+            },
+            {
+                id: 'sandwiches',
+                title: 'سادساً: السندويشات والوجبات الخفيفة',
+                icon: '🥪',
+                color: '#c2410c',
+                items: [
+                    { id: 'sw1', name: 'فريت أوملات', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=70', emoji: '🍟' },
+                    { id: 'sw2', name: 'بيض (2 حبات + إضافات: كاشير، فرماج، تونة حسب الاختيار)', sub: 'وجبات خفيفة', price: 0, img: 'https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=400&q=70', emoji: '🍳' },
+                    { id: 'sw3', name: 'سندويش كاشير + فرماج', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
+                    { id: 'sw4', name: 'سندويش تونة + فرماج', sub: 'سندويشات', price: 0, img: 'https://images.unsplash.com/photo-1554433607-66b5efe9d304?auto=format&fit=crop&w=400&q=70', emoji: '🥪' },
+                    { id: 'sw5', name: 'كاشير / باتي حار / باتي فرماج', sub: 'وجبات خفيفة', price: 0, img: 'https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=400&q=70', emoji: '🌭' }
+                ]
+            },
+            {
+                id: 'cleaning',
+                title: 'سابعاً: مواد التنظيف المنزلية والأدوات',
+                icon: '🧹',
+                color: '#1d4ed8',
+                items: [
+                    // مساحيق ومواد التنظيف
+                    { id: 'cl1', name: 'صابون بودرة أومو / إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=70', emoji: '🫧' },
+                    { id: 'cl2', name: 'صابون تاست إيزيس بودرة', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=400&q=70', emoji: '🧼' },
+                    { id: 'cl3', name: 'جافيل', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=400&q=70', emoji: '🧴' },
+                    { id: 'cl4', name: 'معطر', sub: 'مساحيق ومواد التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?auto=format&fit=crop&w=400&q=70', emoji: '🌸' },
+                    // أدوات ومستلزمات التنظيف
+                    { id: 'cl5', name: 'أكياس قمامة (80 لتر / سونطراك)', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=400&q=70', emoji: '🗑️' },
+                    { id: 'cl6', name: 'مكانسة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=400&q=70', emoji: '🧹' },
+                    { id: 'cl7', name: 'عصى مكنسة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=400&q=70', emoji: '🧹' },
+                    { id: 'cl8', name: 'ممسحة أرضيات (فريطوار)', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=400&q=70', emoji: '🧽' },
+                    { id: 'cl9', name: 'فُرَش تنظيف / جفافة', sub: 'أدوات ومستلزمات التنظيف', price: 0, img: 'https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=400&q=70', emoji: '🧽' }
+                ]
+            },
+            {
+                id: 'personal_care',
+                title: 'ثامناً: العناية الشخصية',
+                icon: '🧴',
+                color: '#6d28d9',
+                items: [
+                    { id: 'pc1', name: 'شامبو', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=70', emoji: '🧴' },
+                    { id: 'pc2', name: 'صابون', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=400&q=70', emoji: '🧼' },
+                    { id: 'pc3', name: 'مناديل مبللة (كبيرة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=400&q=70', emoji: '🧻' },
+                    { id: 'pc4', name: 'مناديل مبللة (صغيرة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=400&q=70', emoji: '🧻' },
+                    { id: 'pc5', name: 'جوتابل حلاقة (شفرات حلاقة)', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=400&q=70', emoji: '🪒' },
+                    { id: 'pc6', name: 'شفرات حلاقة', sub: 'العناية الشخصية', price: 0, img: 'https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=400&q=70', emoji: '🪒' }
+                ]
+            },
+            {
+                id: 'home_misc',
+                title: 'تاسعاً: مستلزمات منزلية ومنوعة',
+                icon: '💡',
+                color: '#334155',
+                items: [
+                    { id: 'hm1', name: 'مصباح LED', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1550985616-10810253b84d?auto=format&fit=crop&w=400&q=70', emoji: '💡' },
+                    { id: 'hm2', name: 'مصباح أصفر', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=400&q=70', emoji: '💡' },
+                    { id: 'hm3', name: 'ألمنيوم (ورق ألمنيوم)', sub: 'مستلزمات منزلية', price: 0, img: 'https://images.unsplash.com/photo-1606859191214-25806e8e2423?auto=format&fit=crop&w=400&q=70', emoji: '🧻' }
+                ]
+            }
+        ];
+
+        // الحالة الحالية للتطبيق
+        let state = {
+            categories: loadData(),
+            activeCategory: 'all',
+            searchQuery: '',
+            editMode: false,
+            editingImageItemId: null
+        };
+
+        // تحميل البيانات من localStorage أو استخدام البيانات الافتراضية
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.error('Error loading saved data:', e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+        }
+
+        // حفظ البيانات في localStorage
+        function saveData(showNotification = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.categories));
+                if (showNotification) {
+                    showToast('تم حفظ الأسعار والتعديلات بنجاح');
+                }
+            } catch (e) {
+                showToast('حدث خطأ أثناء الحفظ المحلي');
+            }
+        }
+
+        // تنسيق السعر بصيغة 0.00 دج
+        function formatPrice(value) {
+            const num = parseFloat(value);
+            if (isNaN(num) || num < 0) return '0.00 دج';
+            return num.toFixed(2) + ' دج';
+        }
+
+        // عرض إشعار Toast مؤقت
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2600);
+        }
+
+        // توليد تبويبات الفئات
+        function renderTabs() {
+            const tabsEl = document.getElementById('categoryTabs');
+            const allActive = state.activeCategory === 'all';
+            let html = `
+                <button data-cat="all" class="tab-btn shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition ${allActive ? 'bg-amberGold-500 text-navy-950 shadow' : 'bg-navy-800 text-slate-300 hover:bg-slate-700 hover:text-white'}">
+                    الكل
+                </button>
+            `;
+            state.categories.forEach(cat => {
+                const isActive = state.activeCategory === cat.id;
+                const shortTitle = cat.title.includes(':') ? cat.title.split(':')[1].trim() : cat.title;
+                html += `
+                    <button data-cat="${cat.id}" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-1.5 ${isActive ? 'bg-amberGold-500 text-navy-950 shadow' : 'bg-navy-800 text-slate-300 hover:bg-slate-700 hover:text-white'}">
+                        <span>${cat.icon}</span>
+                        <span>${shortTitle}</span>
+                    </button>
+                `;
+            });
+            tabsEl.innerHTML = html;
+
+            // ربط أحداث النقر على التبويبات
+            tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeCategory = btn.dataset.cat;
+                    renderTabs();
+                    renderMenu();
+                });
+            });
+        }
+
+        // توليد بطاقات المنتجات والأقسام
+        function renderMenu() {
+            const container = document.getElementById('menuContainer');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+            const query = state.searchQuery.trim().toLowerCase();
+
+            let totalShown = 0;
+            let html = '';
+
+            state.categories.forEach(cat => {
+                if (state.activeCategory !== 'all' && state.activeCategory !== cat.id) {
+                    return;
+                }
+
+                const filteredItems = cat.items.filter(item => {
+                    if (!query) return true;
+                    return item.name.toLowerCase().includes(query) ||
+                           (item.sub && item.sub.toLowerCase().includes(query)) ||
+                           cat.title.toLowerCase().includes(query);
+                });
+
+                if (filteredItems.length === 0) return;
+
+                totalShown += filteredItems.length;
+
+                html += `
+                    <section class="scroll-mt-44" id="section-${cat.id}">
+                        <div class="flex items-center justify-between border-b-2 border-slate-200 pb-2.5 mb-5">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-navy-900 flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-navy-900 text-amberGold-400 flex items-center justify-center text-lg shadow-sm">${cat.icon}</span>
+                                <span>${cat.title}</span>
+                            </h2>
+                            <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full">${filteredItems.length} منتج</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+                            ${filteredItems.map(item => {
+                                const fallback = getFallbackSvg(item.name, cat.color, '#fbbf24', item.emoji || '🛒');
+                                const imgSrc = item.img && item.img.trim() ? item.img : fallback;
+                                return `
+                                    <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm flex flex-col card-hover">
+                                        <!-- صورة المنتج -->
+                                        <div class="relative h-40 bg-slate-100 overflow-hidden group">
+                                            <img
+                                                src="${imgSrc}"
+                                                alt="${item.name}"
+                                                loading="lazy"
+                                                onerror="this.onerror=null; this.src='${fallback}';"
+                                                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                                            >
+                                            ${item.sub ? `<span class="absolute top-2.5 right-2.5 bg-navy-900/80 backdrop-blur-sm text-amberGold-400 text-[11px] font-bold px-2.5 py-1 rounded-full">${item.sub}</span>` : ''}
+                                            ${state.editMode ? `
+                                                <button data-edit-img="${item.id}" data-item-name="${item.name.replace(/"/g, '&quot;')}" class="edit-img-btn absolute bottom-2.5 left-2.5 bg-navy-900/90 hover:bg-amberGold-500 hover:text-navy-950 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow transition flex items-center gap-1">
+                                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                    </svg>
+                                                    <span>تغيير الصورة</span>
+                                                </button>
+                                            ` : ''}
+                                        </div>
+
+                                        <!-- تفاصيل المنتج والسعر -->
+                                        <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+                                            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${item.name}</h3>
+
+                                            ${state.editMode ? `
+                                                <div class="pt-2 border-t border-slate-100">
+                                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">السعر (دج):</label>
+                                                    <div class="flex items-center gap-2">
+                                                        <input
+                                                            type="number"
+                                                            step="0.01"
+                                                            min="0"
+                                                            value="${parseFloat(item.price || 0).toFixed(2)}"
+                                                            data-price-id="${item.id}"
+                                                            class="price-input w-full border-2 border-amberGold-400/70 focus:border-amberGold-500 rounded-xl px-3 py-1.5 text-sm font-extrabold text-navy-900 outline-none bg-amber-50/40"
+                                                        >
+                                                        <span class="text-xs font-extrabold text-slate-600 shrink-0">دج</span>
+                                                    </div>
+                                                </div>
+                                            ` : `
+                                                <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                                                    <span class="text-xs font-semibold text-slate-400">السعر</span>
+                                                    <span class="inline-flex items-center bg-navy-900 text-amberGold-400 font-extrabold text-sm px-3 py-1 rounded-xl shadow-sm" dir="ltr">
+                                                        ${formatPrice(item.price)}
+                                                    </span>
+                                                </div>
+                                            `}
+                                        </div>
+                                    </article>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                `;
+            });
+
+            container.innerHTML = html;
+            resultsCount.textContent = `عرض ${totalShown} منتج`;
+
+            if (totalShown === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // ربط أحداث تعديل الأسعار في وضع التعديل
+            if (state.editMode) {
+                container.querySelectorAll('.price-input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const id = e.target.dataset.priceId;
+                        const newPrice = Math.max(0, parseFloat(e.target.value) || 0);
+                        e.target.value = newPrice.toFixed(2);
+                        updateItemPrice(id, newPrice);
+                    });
+                });
+
+                container.querySelectorAll('.edit-img-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        openImageModal(btn.dataset.editImg, btn.dataset.itemName);
+                    });
+                });
+            }
+        }
+
+        // تحديث سعر منتج معين وحفظه تلقائياً
+        function updateItemPrice(itemId, newPrice) {
+            for (const cat of state.categories) {
+                const found = cat.items.find(i => i.id === itemId);
+                if (found) {
+                    found.price = newPrice;
+                    saveData(false);
+                    showToast(`تم تحديث سعر: ${found.name}`);
+                    break;
+                }
+            }
+        }
+
+        // البحث عن منتج بالمعرف
+        function findItemById(itemId) {
+            for (const cat of state.categories) {
+                const found = cat.items.find(i => i.id === itemId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // فتح نافذة تغيير الصورة
+        function openImageModal(itemId, itemName) {
+            state.editingImageItemId = itemId;
+            const item = findItemById(itemId);
+            document.getElementById('imageModalProductName').textContent = itemName;
+            document.getElementById('imageUrlInput').value = item && item.img ? item.img : '';
+            document.getElementById('imageModal').classList.remove('hidden');
+        }
+
+        // تهيئة نافذة كود QR
+        function openQrModal() {
+            const currentUrl = window.location.href;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encodeURIComponent(currentUrl)}`;
+            document.getElementById('qrImage').src = qrApiUrl;
+            document.getElementById('downloadQrBtn').href = qrApiUrl;
+            document.getElementById('qrUrlText').textContent = currentUrl;
+            document.getElementById('qrModal').classList.remove('hidden');
+        }
+
+        // ربط الأحداث الرئيسية
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTabs();
+            renderMenu();
+
+            // البحث الفوري
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderMenu();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                state.searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderMenu();
+            });
+
+            // مفتاح وضع التعديل
+            const editModeToggle = document.getElementById('editModeToggle');
+            const adminToolbar = document.getElementById('adminToolbar');
+            editModeToggle.addEventListener('change', (e) => {
+                state.editMode = e.target.checked;
+                adminToolbar.classList.toggle('hidden', !state.editMode);
+                renderMenu();
+                showToast(state.editMode ? 'تم تفعيل وضع التعديل' : 'تم إغلاق وضع التعديل');
+            });
+
+            // حفظ الآن
+            document.getElementById('saveAllBtn').addEventListener('click', () => {
+                saveData(true);
+            });
+
+            // تصدير JSON
+            document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(state.categories, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'menu-foyer-1000-kahlawi.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('تم تصدير البيانات بصيغة JSON');
+            });
+
+            // استيراد JSON
+            document.getElementById('importJsonInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const imported = JSON.parse(evt.target.result);
+                        if (Array.isArray(imported) && imported.length > 0) {
+                            state.categories = imported;
+                            saveData(false);
+                            renderTabs();
+                            renderMenu();
+                            showToast('تم استيراد الأسعار والمنتجات بنجاح');
+                        } else {
+                            showToast('ملف JSON غير صالح');
+                        }
+                    } catch (err) {
+                        showToast('تعذر قراءة الملف المحدد');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            // إعادة ضبط الأسعار (نافذة تأكيد مخصصة)
+            const confirmModal = document.getElementById('confirmModal');
+            document.getElementById('resetPricesBtn').addEventListener('click', () => {
+                confirmModal.classList.remove('hidden');
+            });
+            document.getElementById('cancelConfirmBtn').addEventListener('click', () => {
+                confirmModal.classList.add('hidden');
+            });
+            document.getElementById('acceptConfirmBtn').addEventListener('click', () => {
+                state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+                saveData(false);
+                renderTabs();
+                renderMenu();
+                confirmModal.classList.add('hidden');
+                showToast('تم إعادة ضبط جميع الأسعار إلى 0.00 دج');
+            });
+
+            // أحداث نافذة تغيير الصورة
+            const imageModal = document.getElementById('imageModal');
+            document.getElementById('cancelImageBtn').addEventListener('click', () => {
+                imageModal.classList.add('hidden');
+            });
+            document.getElementById('saveImageBtn').addEventListener('click', () => {
+                const url = document.getElementById('imageUrlInput').value.trim();
+                const item = findItemById(state.editingImageItemId);
+                if (item) {
+                    item.img = url;
+                    saveData(false);
+                    renderMenu();
+                    showToast('تم تحديث صورة المنتج بنجاح');
+                }
+                imageModal.classList.add('hidden');
+            });
+
+            // أحداث نافذة QR
+            document.getElementById('openQrBtn').addEventListener('click', openQrModal);
+            document.getElementById('closeQrBtn').addEventListener('click', () => {
+                document.getElementById('qrModal').classList.add('hidden');
+            });
+            document.getElementById('qrModal').addEventListener('click', (e) => {
+                if (e.target.id === 'qrModal') {
+                    document.getElementById('qrModal').classList.add('hidden');
+                }
+            });
+            document.getElementById('printQrBtn').addEventListener('click', () => {
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>
